@@ -1,0 +1,59 @@
+{
+  "dell_ipmi_fan_control": {
+    "description": "戴尔服务器 IPMI 风扇控制插件配置",
+    "type": "object",
+    "items": {
+      "servers": {
+        "description": "服务器列表",
+        "type": "list",
+        "hint": "每台服务器填写一个对象，建议至少填写 alias、model、service_tag、ip、user、password",
+        "default": [],
+        "items": {
+          "type": "object",
+          "items": {
+            "name": {
+              "description": "显示名称",
+              "type": "string",
+              "hint": "例如 生产库主机"
+            },
+            "alias": {
+              "description": "别名",
+              "type": "string",
+              "hint": "例如 r720-db"
+            },
+            "model": {
+              "description": "服务器型号",
+              "type": "string",
+              "hint": "例如 R720"
+            },
+            "service_tag": {
+              "description": "Service Tag",
+              "type": "string",
+              "hint": "例如 ABCDEFGH"
+            },
+            "ip": {
+              "description": "iDRAC/IPMI 地址",
+              "type": "string",
+              "hint": "例如 192.168.68.201"
+            },
+            "user": {
+              "description": "IPMI 用户名",
+              "type": "string",
+              "default": "root"
+            },
+            "password": {
+              "description": "IPMI 密码",
+              "type": "string",
+              "obvious_hint": true
+            },
+            "tool_path": {
+              "description": "ipmitool.exe 路径",
+              "type": "string",
+              "hint": "留空时默认使用插件目录内自带的 ipmitool.exe"
+            }
+          }
+        }
+      }
+    }
+  }
+}
